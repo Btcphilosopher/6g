@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6G & EE — UK Rollout Prospectus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0e1a;
+    --paper: #f4f1eb;
+    --blue: #0057ff;
+    --blue-light: #3d7bff;
+    --blue-pale: #e8eeff;
+    --gold: #c8a84b;
+    --steel: #1e2540;
+    --mist: #8892aa;
+    --rule: #d0cfc8;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --serif: 'Playfair Display', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--ink);
+    color: var(--paper);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 30%, rgba(0,87,255,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(200,168,75,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .cover-top {
+    padding: 2rem 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-mark {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  .logo-mark strong {
+    color: var(--blue-light);
+    font-weight: 500;
+  }
+
+  .doc-ref {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--mist);
+    letter-spacing: 0.1em;
+  }
+
+  .cover-body {
+    padding: 5rem 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / -1;
+  }
+
+  .cover-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cover-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--blue-light);
+  }
+
+  .cover-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+    margin-bottom: 2rem;
+  }
+
+  .cover-title em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .cover-subtitle {
+    font-family: var(--sans);
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: rgba(244,241,235,0.65);
+    max-width: 55ch;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-value {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  .cover-bottom {
+    padding: 1.5rem 3rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-nav {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .cover-nav a {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .cover-nav a:hover { color: var(--paper); }
+
+  .scroll-cue {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .scroll-cue::after {
+    content: '↓';
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  /* ─── LAYOUT ─── */
+  .page-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  /* ─── SECTION STYLES ─── */
+  section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--mist);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+    padding-top: 0.4rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .section-title em {
+    color: var(--blue);
+    font-style: normal;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: #2a3045;
+    max-width: 70ch;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+
+  p {
+    font-size: 0.975rem;
+    font-weight: 300;
+    color: #2a3045;
+    line-height: 1.8;
+    max-width: 72ch;
+    margin-bottom: 1.25rem;
+  }
+
+  p strong { font-weight: 600; color: var(--ink); }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.5rem 3rem;
+    border-radius: 2px;
+    margin: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .callout::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--blue);
+  }
+
+  .callout p {
+    color: rgba(244,241,235,0.85);
+    max-width: none;
+    margin-bottom: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .callout strong { color: var(--paper); }
+
+  /* ─── CAPABILITY TABLE ─── */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 2rem 0;
+  }
+
+  .cap-cell {
+    background: var(--paper);
+    padding: 1.5rem 1.75rem;
+    transition: background 0.2s;
+  }
+
+  .cap-cell:hover { background: var(--blue-pale); }
+
+  .cap-name {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .cap-value {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .cap-desc {
+    font-size: 0.8rem;
+    color: var(--mist);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ─── INFRA TABLE ─── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin: 2rem 0;
+  }
+
+  .data-table thead {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .data-table thead th {
+    padding: 0.9rem 1.25rem;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .data-table tbody tr {
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.15s;
+  }
+
+  .data-table tbody tr:hover { background: var(--blue-pale); }
+
+  .data-table td {
+    padding: 1rem 1.25rem;
+    vertical-align: top;
+    font-weight: 300;
+    color: #2a3045;
+    line-height: 1.55;
+  }
+
+  .data-table td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.85rem;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+  }
+
+  .tag.gold { background: var(--gold); }
+  .tag.steel { background: var(--steel); }
+  .tag.mist { background: var(--mist); }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    margin: 2.5rem 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--rule);
+  }
+
+  .tl-item {
+    padding: 0 0 2.5rem 2.5rem;
+    position: relative;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 0.35rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--blue);
+  }
+
+  .tl-period {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .tl-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .tl-body {
+    font-size: 0.875rem;
+    color: #3a4560;
+    font-weight: 300;
+    line-height: 1.65;
+    max-width: 65ch;
+    margin: 0;
+  }
+
+  /* ─── COST SCENARIOS ─── */
+  .cost-bands {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    margin: 2.5rem 0;
+    border: 1px solid var(--rule);
+  }
+
+  .cost-band {
+    background: var(--paper);
+    padding: 2rem 1.75rem;
+  }
+
+  .cost-band.baseline {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .cost-band-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 0.5rem;
+  }
+
+  .cost-band.baseline .cost-band-label { color: rgba(244,241,235,0.5); }
+
+  .cost-band-total {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.35rem;
+  }
+
+  .cost-band.baseline .cost-band-total { color: var(--paper); }
+
+  .cost-band-sub {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--mist);
+    margin: 0;
+  }
+
+  .cost-band.baseline .cost-band-sub { color: rgba(244,241,235,0.5); }
+
+  .cost-phase-list {
+    list-style: none;
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .cost-phase-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--mist);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cost-band.baseline .cost-phase-list li {
+    color: rgba(244,241,235,0.55);
+    border-bottom-color: rgba(255,255,255,0.1);
+  }
+
+  .cost-phase-list li span:last-child {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .cost-band.baseline .cost-phase-list li span:last-child { color: var(--paper); }
+
+  /* ─── SPECTRUM BANDS ─── */
+  .spectrum-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 2rem 0;
+    border: 1px solid var(--rule);
+  }
+
+  .spectrum-row {
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.15s;
+  }
+
+  .spectrum-row:last-child { border-bottom: none; }
+  .spectrum-row:hover { background: var(--blue-pale); }
+
+  .spectrum-band {
+    padding: 1rem 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--blue);
+    border-right: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+  }
+
+  .spectrum-desc {
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: #2a3045;
+    line-height: 1.55;
+  }
+
+  .spectrum-status {
+    padding: 1rem 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    color: var(--mist);
+    border-left: 1px solid var(--rule);
+    min-width: 100px;
+    text-align: right;
+    justify-content: flex-end;
+  }
+
+  .spectrum-status.live { color: #1a9e5e; }
+  .spectrum-status.awarded { color: var(--blue); }
+  .spectrum-status.consult { color: var(--gold); }
+  .spectrum-status.future { color: var(--mist); }
+
+  /* ─── RISK TABLE ─── */
+  .risk-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--rule);
+    margin: 2rem 0;
+  }
+
+  .risk-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.15s;
+  }
+
+  .risk-row:last-child { border-bottom: none; }
+  .risk-row.header { background: var(--ink); }
+  .risk-row:not(.header):hover { background: var(--blue-pale); }
+
+  .risk-cell {
+    padding: 1rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: #2a3045;
+    border-right: 1px solid var(--rule);
+    line-height: 1.55;
+  }
+
+  .risk-cell:last-child { border-right: none; }
+
+  .risk-row.header .risk-cell {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    font-weight: 500;
+    border-right-color: rgba(255,255,255,0.08);
+    padding: 0.75rem 1.25rem;
+  }
+
+  .risk-name {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.875rem;
+  }
+
+  /* ─── STRATEGY BOX ─── */
+  .strategy-box {
+    border: 1px solid var(--rule);
+    padding: 3rem;
+    margin: 2.5rem 0;
+    position: relative;
+  }
+
+  .strategy-box::before {
+    content: 'RECOMMENDED STRATEGY';
+    position: absolute;
+    top: -0.7rem;
+    left: 2rem;
+    background: var(--paper);
+    padding: 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--blue);
+  }
+
+  .strategy-headline {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .strategy-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .pillar {
+    padding: 1.5rem;
+    background: var(--blue-pale);
+    border-top: 3px solid var(--blue);
+  }
+
+  .pillar-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+
+  .pillar-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .pillar-body {
+    font-size: 0.8rem;
+    color: var(--steel);
+    font-weight: 300;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(244,241,235,0.4);
+    padding: 3rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    line-height: 1.7;
+  }
+
+  footer a { color: rgba(244,241,235,0.5); }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-sources { flex: 1; min-width: 300px; }
+  .footer-sources h4 {
+    color: rgba(244,241,235,0.6);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .page-wrap { padding: 0 1.5rem; }
+    .cover-body { padding: 3rem 1.5rem 2.5rem; }
+    .cover-top, .cover-bottom { padding: 1.5rem; }
+    .cost-bands { grid-template-columns: 1fr; }
+    .strategy-pillars { grid-template-columns: 1fr; }
+    .risk-row { grid-template-columns: 1fr; }
+    .risk-row.header { display: none; }
+    .spectrum-row { grid-template-columns: 1fr; }
+    .spectrum-status { border-left: none; border-top: 1px solid var(--rule); justify-content: flex-start; }
+    .cover-stats { gap: 1.5rem; }
+    .footer-inner { flex-direction: column; }
+  }
+
+  @media (max-width: 600px) {
+    .cover-title { font-size: 2.5rem; }
+    .cover-nav { display: none; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cover-eyebrow { animation: fadeUp 0.8s ease both; }
+  .cover-title { animation: fadeUp 0.8s 0.15s ease both; }
+  .cover-subtitle { animation: fadeUp 0.8s 0.3s ease both; }
+  .cover-stats { animation: fadeUp 0.8s 0.45s ease both; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     COVER
+════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="logo-mark"><strong>EE / BT Group</strong> &nbsp;·&nbsp; Strategic Prospectus</div>
+    <div class="doc-ref">IMT-2030 · 6G UK · March 2026</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-eyebrow">Network Investment Strategy</div>
+    <h1 class="cover-title">What <em>6G</em> is & how EE could roll it out</h1>
+    <p class="cover-subtitle">A rigorous operator strategy—grounded in ITU IMT-2030, 3GPP Release timelines, Ofcom spectrum policy, and UK government investment signals—for the decade ahead.</p>
+    <div class="cover-stats">
+      <div class="stat">
+        <div class="stat-value">2030s</div>
+        <div class="stat-label">UK 6G deployment begins</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">£5–9bn</div>
+        <div class="stat-label">Baseline capex to 2032</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">200 Gbit/s</div>
+        <div class="stat-label">IMT-2030 peak data rate</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">0.1 ms</div>
+        <div class="stat-label">Target radio latency</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">99%</div>
+        <div class="stat-label">EE 5G SA population target</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <nav>
+      <ul class="cover-nav">
+        <li><a href="#definition">Definition</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#infrastructure">Infrastructure</a></li>
+        <li><a href="#spectrum">Spectrum</a></li>
+        <li><a href="#devices">Devices</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#costs">Costs</a></li>
+        <li><a href="#strategy">Strategy</a></li>
+      </ul>
+    </nav>
+    <div class="scroll-cue">Scroll to read</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     EXECUTIVE SUMMARY
+════════════════════════════════════════════════ -->
+<div class="page-wrap">
+
+<section id="definition">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2 class="section-title">What <em>6G</em> is — and what it promises</h2>
+  </div>
+
+  <p class="lead">6G is officially named <strong>IMT-2030</strong>—the next generation of International Mobile Telecommunications confirmed by ITU Radiocommunication Assembly in Recommendation ITU-R M.2160. The framing is "2030 and beyond".</p>
+
+  <p>The core promise is not "faster 5G." IMT-2030 expands the mobile service model to include <strong>integrated sensing</strong> (the network as a distributed sensor), <strong>native AI integration</strong> across the air interface and infrastructure, materially higher <strong>reliability and resilience</strong>, <strong>centimetre-level positioning</strong>, and <strong>sustainability</strong>—alongside headline improvements in throughput and latency.</p>
+
+  <div class="callout">
+    <p>For a UK operator, the most critical practical implication is this: <strong>6G rollout is inseparable from finishing a strong 5G Standalone (SA) footprint.</strong> The UK government explicitly describes SA 5G as the foundation for 6G and expects 6G deployment to begin in the 2030s—while warning that investment conditions are challenging and delivery is not guaranteed. This makes 2026–2029 primarily about building the platform.</p>
+  </div>
+
+  <p>A subtle but operationally important nuance: ITU-R M.2160 is explicitly focused on the terrestrial component of IMT-2030, while still expecting close interworking with non-terrestrial networks—satellites, HAPS, and UAS—and other access systems.</p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CAPABILITIES
+════════════════════════════════════════════════ -->
+<section id="capabilities">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2 class="section-title">IMT-2030 <em>capability targets</em></h2>
+  </div>
+
+  <p class="lead">The ITU publishes headline research targets for IMT-2030. These are example values for specific scenarios—the ITU itself notes not all can be achieved simultaneously.</p>
+
+  <div class="cap-grid">
+    <div class="cap-cell">
+      <div class="cap-name">Peak Data Rate</div>
+      <div class="cap-value">50–200 Gbit/s</div>
+      <div class="cap-desc">Ceiling throughput per device under ideal conditions in specific scenarios</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-name">User Experienced Rate</div>
+      <div class="cap-value">300–500 Mbit/s+</div>
+      <div class="cap-desc">Ubiquitous experienced throughput for typical users</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-name">Radio Latency</div>
+      <div class="cap-value">0.1 – 1 ms</div>
+      <div class="cap-desc">Radio network contribution to end-to-end latency</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-name">Reliability</div>
+      <div class="cap-value">1 − 10⁻⁷</div>
+      <div class="cap-desc">Probability of successful transmission for mission-critical applications</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-name">Connection Density</div>
+      <div class="cap-value">10⁶–10⁸/km²</div>
+      <div class="cap-desc">Devices per km² for massive IoT and dense sensing scenarios</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-name">Mobility</div>
+      <div class="cap-value">500–1,000 km/h</div>
+      <div class="cap-desc">Network performance maintained at high speed (rail, aviation)</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-name">Positioning</div>
+      <div class="cap-value">1–10 cm</div>
+      <div class="cap-desc">Network-assisted localisation accuracy (research target)</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-name">Integrated Sensing</div>
+      <div class="cap-value">ISAC</div>
+      <div class="cap-desc">Range, velocity, angle detection; imaging, mapping, and scene understanding</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-name">AI Integration</div>
+      <div class="cap-value">Native</div>
+      <div class="cap-desc">Distributed learning, AI model inference, AI-enhanced air interface, autonomous management</div>
+    </div>
+  </div>
+
+  <p>The IMT-2030 framework expands the 5G usage scenario trio (eMBB/URLLC/mMTC) into broader categories: <strong>immersive communication</strong>, <strong>hyper-reliable and low-latency communication</strong>, <strong>massive communication</strong>, and <strong>integrated sensing and communication</strong>—under design principles of sustainability, security/resilience, connecting the unconnected, and ubiquitous intelligence.</p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     INFRASTRUCTURE
+════════════════════════════════════════════════ -->
+<section id="infrastructure">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Infrastructure an operator must <em>build</em></h2>
+  </div>
+
+  <p class="lead">6G infrastructure is an evolution of today's cellular stack, plus genuinely new layers driven by higher frequencies, sensing, and AI. The following represents what a UK operator would physically deploy or substantively upgrade.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Function in 6G</th>
+        <th>UK Signal</th>
+        <th>Main Cost Drivers</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag">RAN</span><br>Macro Sites<br>(Massive → E-MIMO)</td>
+        <td>Capacity, coverage, positioning/sensing gains via advanced antenna arrays. ITU calls out Extreme MIMO, in-band full duplex, and reconfigurable intelligent surfaces.</td>
+        <td>EE deploying Ericsson AIR 3284 massive MIMO units; first live in Leeds. BT plans hundreds more by end of decade.</td>
+        <td>Radio/antenna capex, tower loading, structural work, power upgrades, site access/permits, integration labour.</td>
+      </tr>
+      <tr>
+        <td><span class="tag steel">DENSE</span><br>Outdoor Small Cells</td>
+        <td>Densification for mid/high bands; hotspot capacity; latency reduction for edge-assisted services.</td>
+        <td>BT reports 1,500+ outdoor small cells already deployed in dense urban environments.</td>
+        <td>Civil works, power, fibre drop, street-furniture rental, backhaul OPEX, high-volume rollout logistics.</td>
+      </tr>
+      <tr>
+        <td><span class="tag gold">SPECTRUM</span><br>Upper Mid-Band<br>(6–15 GHz)</td>
+        <td>"Sweet spot" for capacity vs coverage. Nokia argues upper 6 GHz + NTN can drive 6G day-one capacity. Ericsson terms 7–15 GHz "cmWave."</td>
+        <td>Ofcom consulting on upper-6 GHz sharing, proposing mobile-priority 6585–7125 MHz with sub-national licensing in high-density areas.</td>
+        <td>Spectrum fees (in flux), densification to exploit bandwidth, RF design, device ecosystem readiness.</td>
+      </tr>
+      <tr>
+        <td><span class="tag">mmWave</span><br>26 GHz / 40 GHz</td>
+        <td>Extreme capacity hotspots; fixed wireless access; venue and transport node deployments.</td>
+        <td>Ofcom 2025 mmWave auction: EE and others won 26 GHz and 40 GHz spectrum blocks with £13m per-operator commitments.</td>
+        <td>Dense site grid, line-of-sight constraints, fibre backhaul, high-precision planning, higher maintenance.</td>
+      </tr>
+      <tr>
+        <td><span class="tag mist">R&D</span><br>Sub-THz / &gt;92 GHz</td>
+        <td>Very high contiguous bandwidth for niche scenarios: hotspots, ISAC, flexible backhaul/fronthaul. ITU flags limited power and high propagation loss.</td>
+        <td>Primarily R&D; ITU positions as complementary and highlights significant feasibility challenges above 92 GHz.</td>
+        <td>R&D + trials, new RF components, tight cell spacing, strict LoS, site acquisition. High uncertainty.</td>
+      </tr>
+      <tr>
+        <td><span class="tag">COMPUTE</span><br>Edge Nodes (MEC)</td>
+        <td>Low-latency applications, AI inference, local breakout, industrial control. IMT-2030 frames AI capabilities as requiring distributed compute placement as a first-class design dimension.</td>
+        <td>Vodafone UK MEC launch: base-station-to-MEC RTT as low as 10 ms RTT in optimum conditions; initial UK coverage zones in London. Directly applicable to 6G's low-latency/AI goals.</td>
+        <td>Data-centre capex, GPU/accelerator spend, fibre to aggregation points, SRE/security operations.</td>
+      </tr>
+      <tr>
+        <td><span class="tag steel">TRANSPORT</span><br>Fibre + Microwave</td>
+        <td>Connect dense RAN and edge; enable multi-Gbit site capacity. Nokia explicitly calls out robust microwave transport for evolution to 5G-Advanced and 6G.</td>
+        <td>UK policy pushes gigabit infrastructure and reducing deployment barriers (enabling fibre expansion context).</td>
+        <td>Fibre build costs, wayleaves, timing sync, microwave licensing, power and resilience.</td>
+      </tr>
+      <tr>
+        <td><span class="tag gold">NTN</span><br>Satellite Interworking</td>
+        <td>Service continuity; remote coverage; resilience; IoT reach. 3GPP Release 17 includes first normative NTN requirements. IMT-2030 explicitly expects close NTN interworking.</td>
+        <td>3GPP Rel-17 supports NR-based satellite access in FR1 for handheld devices and NB-IoT/eMTC for massive IoT. UK government links 6G with satellite/NTN for coverage and resilience.</td>
+        <td>Partnership and roaming agreements, ground segment integration, regulatory approvals.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SPECTRUM
+════════════════════════════════════════════════ -->
+<section id="spectrum">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <h2 class="section-title">EE's <em>spectrum</em> layer plan</h2>
+  </div>
+
+  <p class="lead">A layered multi-band portfolio, aligned to Ofcom's current trajectory and ITU/vendor spectrum visions, forms the backbone of a credible UK 6G plan.</p>
+
+  <div class="spectrum-stack">
+    <div class="spectrum-row">
+      <div class="spectrum-band">700 MHz</div>
+      <div class="spectrum-desc"><strong>Coverage / anchor layer.</strong> Wide-area coverage, rural reach, and coverage continuity. Ofcom describes 700 MHz as ideal for wide-area and countryside. Strong range and penetration.</div>
+      <div class="spectrum-status live">● Live — EE</div>
+    </div>
+    <div class="spectrum-row">
+      <div class="spectrum-band">3.4–3.8 GHz</div>
+      <div class="spectrum-desc"><strong>Primary capacity layer.</strong> Main macro capacity nationwide; the 5G primary band and baseline 6G experience layer. Balanced coverage/capacity, macro-viable.</div>
+      <div class="spectrum-status live">● Live — EE</div>
+    </div>
+    <div class="spectrum-row">
+      <div class="spectrum-band">Upper 6 GHz<br>6425–7125 MHz</div>
+      <div class="spectrum-desc"><strong>Upper mid-band expansion.</strong> Extra contiguous mid-band capacity in dense areas; early 6G capacity extension. Ofcom proposes mobile-priority 6585–7125 MHz, sub-national licensing in high-density areas.</div>
+      <div class="spectrum-status consult">◑ Consulting</div>
+    </div>
+    <div class="spectrum-row">
+      <div class="spectrum-band">7–15 GHz<br>"cmWave"</div>
+      <div class="spectrum-desc"><strong>Medium-term 6G capacity layer.</strong> Ericsson argues this range combines relatively good coverage at the lower edge with larger bandwidths — a "sweet spot" for cities if globally harmonised.</div>
+      <div class="spectrum-status future">○ Future</div>
+    </div>
+    <div class="spectrum-row">
+      <div class="spectrum-band">26 GHz<br>40 GHz</div>
+      <div class="spectrum-desc"><strong>Hotspot extreme capacity.</strong> Stadiums, venues, dense streets, fixed wireless access, and transport hubs. Shorter range; more line-of-sight sensitive. EE holds both bands from Ofcom's 2025 mmWave auction.</div>
+      <div class="spectrum-status awarded">● Awarded — EE</div>
+    </div>
+    <div class="spectrum-row">
+      <div class="spectrum-band">&gt;92 GHz<br>sub-THz</div>
+      <div class="spectrum-desc"><strong>Longer-term experimental.</strong> Indoor/outdoor hotspots, sensing, and wireless backhaul/fronthaul prototypes. ITU flags limited power and high blockage; positions this as complementary for large bandwidth in specific scenarios only.</div>
+      <div class="spectrum-status future">○ R&D only</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     DEVICES
+════════════════════════════════════════════════ -->
+<section id="devices">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <h2 class="section-title">Device ecosystem & <em>timeline realism</em></h2>
+  </div>
+
+  <p class="lead">Will 6G phones be available in 3–4 years? The answer depends heavily on what "available" means. Mass-market consumer devices and pre-commercial trial hardware are on very different trajectories.</p>
+
+  <p>Standards anchor points are clear: ITU's requirements and evaluation criteria definition phase runs through 2024–2027, with candidate radio interface submissions invited February 2027 to February 2029. 3GPP Release 20 contains 6G studies; Release 21 is the start of normative 6G work, with first formal specs intended ahead of IMT-2030 submission before 2030. Samsung's 2025 update expects standards "finalised" around 2030; its earlier 2020 vision suggested earliest commercialisation as early as 2028.</p>
+
+  <div class="callout">
+    <p><strong>Probability assessment (under the assumption "available" means a consumer can buy a genuine 6G-capable handset and use it meaningfully):</strong><br><br>
+    <strong>2026–2029:</strong> Low probability of mass-market consumer 6G phones in the UK. Moderate probability of pre-commercial trial devices by 2028–2029.<br><br>
+    <strong>2029–2032:</strong> Moderate probability of early commercial 6G handsets (first wave) with constrained network availability. Higher probability of broader device options by 2031–2032 if standards freeze and operator buildouts align.</p>
+  </div>
+
+  <p>Beyond radio specs, device readiness hinges on four engineering shifts: more and higher-frequency bands (including mmWave and eventually THz); integrated sensing and positioning as a first-class device capability; AI-native integration at multiple layers including the air interface; and tighter thermal design margins as RF front-end complexity grows with wider bandwidths and larger antenna arrays.</p>
+
+  <p>For the UK market, 6G-capable devices must also navigate the <strong>Radio Equipment Regulations 2017</strong> (UKCA conformity assessment), Ofcom's spectrum management and interference enforcement powers, and the Global Certification Forum's 3GPP compliance verification programme. In practice, the earliest "6G phones" will be trial devices—certified commercial hardware follows once the first normative specs stabilise at scale.</p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SCHEDULE
+════════════════════════════════════════════════ -->
+<section id="schedule">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <h2 class="section-title">Rollout <em>schedule</em> — aligned to standards</h2>
+  </div>
+
+  <p class="lead">The programme timeline below maps directly to ITU's IMT-2030 staged process and 3GPP's Release 20/21 structure, with UK government expectations layered on top.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-period">2026 – 2028</div>
+      <div class="tl-title">Planning & Foundations</div>
+      <p class="tl-body">SA 5G completion push and transport/edge expansion. Spectrum strategy engagement on upper 6 GHz and mmWave utilisation. Core/cloud automation readiness with AI-native pilots. Engineering teams, early edge nodes, programme setup. BT's stated ambition: 5G Standalone to 99% of UK population by end of FY30.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-period">2027 – 2029</div>
+      <div class="tl-title">Field Trials</div>
+      <p class="tl-body">Upper 6 GHz field trials and device interoperability testing, timed to Ofcom's licensing consultation outcomes. NTN interworking trials using 3GPP Rel-17 baselines (handheld service continuity; NB-IoT/eMTC satellite). ISAC and positioning pilots with explicit governance and privacy test cases. AI-native closed-loop optimisation pilots aligned to ITU's self-optimisation/self-healing expectations.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-period">2029 – 2030</div>
+      <div class="tl-title">Pre-Commercial Readiness</div>
+      <p class="tl-body">3GPP Release 21 normative 6G work begins and first specs are intended ahead of IMT-2030 submission. ITU candidate radio interface submissions window (Feb 2027 – Feb 2029) closes. Operator core/RAN upgrade programmes begin absorbing normative Release 21 outcomes. First-wave commercial device certification begins.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-period">2030 – 2031</div>
+      <div class="tl-title">Early Commercial Launch</div>
+      <p class="tl-body">Early 6G commercial launch in dense urban areas and for enterprise edge offers. RAN upgrades (macro + small cells), fibre densification, edge compute scaling, and core upgrades dominate capex. Consumer 6G limited to areas where densification economics work and devices are available.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-period">2032 – 2035</div>
+      <div class="tl-title">Mass-Market Expansion</div>
+      <p class="tl-body">Broader 6G expansion across national layers as device ecosystem matures and operations automation scales. High-volume deployment operations, backhaul build, and scale-up of edge compute. Sub-THz remains in the R&D lane until radio feasibility and device ecosystems mature, consistent with ITU's own caveats.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     COSTS
+════════════════════════════════════════════════ -->
+<section id="costs">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <h2 class="section-title">Cost <em>scenarios</em> to end-2032</h2>
+  </div>
+
+  <p class="lead">These are incremental 6G-specific programme costs, not total network capex. The baseline is a serious multi-year effort that partly piggybacks on "already needed" SA 5G, fibre, and edge investments.</p>
+
+  <p>Anchoring context: the UK government states UK MNO investment averaged £2bn annually (2020–2024), and VodafoneThree committed £11bn post-merger. EE's 700 MHz licences cost £280m at auction; the 2025 26/40 GHz mmWave principal-stage commitments were £13m per operator—illustrating the wide variance in spectrum pricing.</p>
+
+  <div class="cost-bands">
+    <div class="cost-band">
+      <div class="cost-band-label">Conservative</div>
+      <div class="cost-band-total">£2.1–4.3bn</div>
+      <p class="cost-band-sub">to end-2032 (incremental)</p>
+      <ul class="cost-phase-list">
+        <li><span>2026–27 Architecture</span><span>£0.2–0.5bn</span></li>
+        <li><span>2027–29 Trials</span><span>£0.3–0.8bn</span></li>
+        <li><span>2030–31 Commercial</span><span>£0.8–1.5bn</span></li>
+        <li><span>2032 Scale-up</span><span>£0.8–1.5bn</span></li>
+      </ul>
+    </div>
+    <div class="cost-band baseline">
+      <div class="cost-band-label">Baseline</div>
+      <div class="cost-band-total">£5.1–9.3bn</div>
+      <p class="cost-band-sub">to end-2032 (incremental)</p>
+      <ul class="cost-phase-list">
+        <li><span>2026–27 Architecture</span><span>£0.5–1.0bn</span></li>
+        <li><span>2027–29 Trials</span><span>£0.8–1.8bn</span></li>
+        <li><span>2030–31 Commercial</span><span>£1.8–3.0bn</span></li>
+        <li><span>2032 Scale-up</span><span>£2.0–3.5bn</span></li>
+      </ul>
+    </div>
+    <div class="cost-band">
+      <div class="cost-band-label">Aggressive</div>
+      <div class="cost-band-total">£10.3–18.3bn</div>
+      <p class="cost-band-sub">to end-2032 (incremental)</p>
+      <ul class="cost-phase-list">
+        <li><span>2026–27 Architecture</span><span>£1.0–1.8bn</span></li>
+        <li><span>2027–29 Trials</span><span>£1.8–3.5bn</span></li>
+        <li><span>2030–31 Commercial</span><span>£3.5–6.0bn</span></li>
+        <li><span>2032 Scale-up</span><span>£4.0–7.0bn</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p>The dominant cost drivers across all scenarios are: the scale and speed of densification; edge compute and transport investment; and the spectrum licensing regime (particularly how Ofcom structures upper-6 GHz access). All figures are assumptions—no public "true 6G UK capex" benchmarks yet exist, and the UK government itself explicitly acknowledges investment uncertainty.</p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     STRATEGY
+════════════════════════════════════════════════ -->
+<section id="strategy">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <h2 class="section-title">Operator strategy & <em>risk register</em></h2>
+  </div>
+
+  <div class="strategy-box">
+    <h3 class="strategy-headline">Fast follower nationally.<br>Selective leader locally.</h3>
+    <p>The UK government expects 6G to begin in the 2030s and emphasises it must develop in parallel with SA 5G without derailing the 2030 SA ambition—while explicitly noting investment challenges. ITU expects modular adoption with incremental feature addition, naturally supporting a staged rather than full national lead-deployer posture. The hardest-to-monetise 6G elements (sub-THz wide-area) are also the highest-uncertainty due to propagation and power constraints the ITU itself highlights.</p>
+
+    <div class="strategy-pillars">
+      <div class="pillar">
+        <div class="pillar-label">Lead</div>
+        <div class="pillar-title">Edge-Integrated Enterprise</div>
+        <p class="pillar-body">Lead in edge-assisted private network offers and industrial control. These have clear monetisation paths and leverage existing MEC architecture. Align to Vodafone-style MEC template with low-ms RTT commitments.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-label">Lead selectively</div>
+        <div class="pillar-title">ISAC + NTN-Assisted Coverage</div>
+        <p class="pillar-body">Run ISAC pilots moving toward limited commercial sensing services, where governance and privacy frameworks can be built early. Exploit NTN-assisted coverage/resilience—standards already exist in 3GPP Rel-17 foundations.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-label">Follow</div>
+        <div class="pillar-title">Broad Consumer 6G</div>
+        <p class="pillar-body">Follow the global ecosystem on broad consumer 6G until devices, spectrum regimes, and standards consolidate. Avoid lead-deployer capex on wide-area sub-THz or pre-standard consumer rollouts.</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top: 2.5rem; margin-bottom: 1.25rem; font-weight: 500; color: var(--ink); font-size: 1rem;">Risk register</p>
+
+  <div class="risk-grid">
+    <div class="risk-row header">
+      <div class="risk-cell">Risk</div>
+      <div class="risk-cell">Why it matters</div>
+      <div class="risk-cell">Mitigations</div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-cell"><span class="risk-name">Sub-THz Feasibility</span></div>
+      <div class="risk-cell">ITU highlights limited power and high blockage above 92 GHz, implying narrow deployment regimes and delayed mass viability.</div>
+      <div class="risk-cell">Keep >92 GHz to testbeds. Design architecture so it arrives as a later add-on layer, not a dependency.</div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-cell"><span class="risk-name">Upper-6 GHz Regulatory</span></div>
+      <div class="risk-cell">Ofcom is still consulting on the sharing/licensing model; outcomes affect business case and rollout scope significantly.</div>
+      <div class="risk-cell">Engage early in consultation. Build flexible radio procurement. Plan for high-density sub-national rollouts first.</div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-cell"><span class="risk-name">Device Ecosystem Timing</span></div>
+      <div class="risk-cell">Earliest devices may precede full standards finalisation. Certification and interoperability can delay consumer readiness considerably.</div>
+      <div class="risk-cell">Align operator trials with likely chipset/OEM roadmaps. Invest in conformance and interoperability test capability early.</div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-cell"><span class="risk-name">Operational Complexity / AI Safety</span></div>
+      <div class="risk-cell">ITU expects AI-enabled autonomous management. Poorly governed automation can create outages or security failures.</div>
+      <div class="risk-cell">Introduce AI in bounded loops (human-in-the-loop to start). Build auditability. Use digital twin methods for validation.</div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-cell"><span class="risk-name">Commercial ROI</span></div>
+      <div class="risk-cell">UK government explicitly notes investment challenges and that delivery is not guaranteed. Monetisation uncertainty is real.</div>
+      <div class="risk-cell">Prioritise "sellable" edge and private network services. Roll out consumer 6G only where densification economics work.</div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-cell"><span class="risk-name">Security & Resilience</span></div>
+      <div class="risk-cell">IMT-2030 stresses secure-by-design and resilience as foundational, raising the compliance bar and procurement obligations.</div>
+      <div class="risk-cell">Bake security requirements into procurement and automation frameworks. Align with UK regulatory security obligations.</div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-cell"><span class="risk-name">UK Equipment Compliance</span></div>
+      <div class="risk-cell">Devices and radios must comply with UK Radio Equipment Regulations 2017 (UKCA). Failures delay launches and create enforcement exposure.</div>
+      <div class="risk-cell">Tight supplier compliance management. Pre-certification testing. Clear market access checks for new device categories.</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 3rem;">
+    <p>6G is a <strong>systems programme</strong>—radio, transport, compute, automation, and interworking—whose success in the UK is as dependent on SA 5G completion and sustainable investment conditions as it is on any single "6G air interface breakthrough." The platform must be built before the headline numbers can be realised.</p>
+  </div>
+</section>
+
+</div><!-- /page-wrap -->
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-sources">
+      <h4>Primary sources</h4>
+      ITU-R M.2160 — Framework and overall objectives of IMT for 2030 and beyond<br>
+      ITU IMT-2030 Working Party 5D — staged process and timeline documents<br>
+      3GPP Release 20 / Release 21 — 6G studies and normative work framing<br>
+      3GPP NTN Overview — Release 17 normative NTN scope (handheld + IoT)<br>
+      Ofcom — Upper 6 GHz sharing consultation (6425–7125 MHz)<br>
+      Ofcom — 2025 mmWave spectrum auction results (26 GHz / 40 GHz)<br>
+      Ofcom — 2021 spectrum auction principal stage results (700 MHz / 3.5 GHz)<br>
+      BT/EE newsroom — Scaling UK Mobile Coverage for All<br>
+      BT R&D — Small cells technology hub<br>
+      UK Government — Mobile Market Review call for evidence<br>
+      UK Government — Wireless Infrastructure Strategy<br>
+      UK Government — Radio Equipment Regulations 2017 (Great Britain)<br>
+      Samsung — 6G White Paper (2020 vision) and 2025 update<br>
+      Nokia — AirScale macro portfolio / 6G spectrum vision<br>
+      Ericsson — AIR 3284 massive MIMO datasheet; cmWave spectrum blog (2023)<br>
+      Vodafone UK — AWS Wavelength MEC launch press release<br>
+      ETSI TS 23.501 — 5G System Architecture (service-based architecture, slicing)<br>
+      Global Certification Forum — 3GPP wireless device certification programme
+    </div>
+    <div>
+      <h4>Document</h4>
+      This prospectus is an analytical interpretation of publicly available primary sources cited above. All cost figures are assumptions; no certified financial projections are expressed or implied. March 2026.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
